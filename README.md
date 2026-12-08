@@ -118,6 +118,16 @@ If Redis is used, there are a couple additional options the script can use:
   * `puppetdb.rb --build` - This will build the cache, and store it in Redis.  Mainly intended for cron/triggers to keep the inventory updated.
   * `puppetdb.rb --clear` - This will clear the cache manually.  Mainly used for debugging.
 
+## Testing
+
+`test/ssl_test.rb` runs the script against a local TLS server that, like PuppetDB on 8081, uses a private CA and requires a client certificate.  It needs the bundle installed, then:
+
+```
+ruby test/ssl_test.rb
+```
+
+The locked `json` 2.6.3 doesn't load on Ruby 4.0 (it needs `ostruct`), so on a newer Ruby run it in a container, e.g. `docker run --rm -v "$PWD":/src:ro ruby:3.0 bash -c 'cp -r /src /w && cd /w && bundle install && ruby test/ssl_test.rb'`.
+
 ## Variables
 
 The script returns `ipaddress`, set to the IP address provided by the Puppet `ipaddress` core fact.  This is mainly to allow connection to hosts that do not have resolvable hostnames.

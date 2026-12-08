@@ -24,6 +24,7 @@ def query_pdb(host, path)
     http_options = {
       use_ssl: true,
       verify_mode: OpenSSL::SSL::VERIFY_PEER,
+      ca_file: host['cacert'],
       keep_alive_timeout: 30,
       cert: OpenSSL::X509::Certificate.new(File.read(host['cert'])),
       key: OpenSSL::PKey::RSA.new(File.read(host['key']))

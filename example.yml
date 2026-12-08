@@ -5,12 +5,14 @@
 # the list of puppetdb servers to query, must contain at least one entry
 puppetdb_servers:
   server1:
-    hostname: yy-puppetdb02.us-midwest-1.nexcess.net
-    port: 8080
-    ssl: false
-    cacert: /path/to/ca/cert
-    cert: /path/to/server/cert
-    key: /path/to/server/key
+    hostname: puppetdb.example.com
+    port: 8081
+    ssl: true
+    # this host's agent cert, key and CA, from:
+    #   puppet config print localcacert hostcert hostprivkey --section agent
+    cacert: /etc/puppetlabs/puppet/ssl/certs/ca.pem
+    cert: /etc/puppetlabs/puppet/ssl/certs/<certname>.pem
+    key: /etc/puppetlabs/puppet/ssl/private_keys/<certname>.pem
 
 # (list)
 # rules that set 'ansible_python_interpreter' on a host when its Puppet facts

@@ -1,0 +1,4 @@
+# The test builds a CA and a TLS server inline so it needs no fixtures; method and class
+# length limits fight that more than they help.
+Metrics:
+  Enabled: false
